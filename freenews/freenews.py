@@ -231,6 +231,7 @@ def render(sections: list[dict], stats: dict) -> str:
     built = datetime.now(timezone.utc).astimezone().strftime("%b %d, %I:%M %p")
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Free News</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#1a73e8">
 <style>
 :root{{--bg:#fff;--fg:#1a1a1a;--mute:#666;--line:#e5e5e5;--acc:#1a73e8;--chip:#f1f3f4}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#121212;--fg:#eaeaea;--mute:#9a9a9a;--line:#2a2a2a;--acc:#8ab4f8;--chip:#1f1f1f}}}}

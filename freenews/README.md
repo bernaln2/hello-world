@@ -13,3 +13,10 @@ python3 freenews.py --json out.json              # machine-readable output
 - **paywalls.txt**: `[hard]` sites are always blocked; `[metered]` sites are blocked unless you pass `--allow-metered`.
 - Auto-refresh with cron: `*/30 * * * * cd ~/freenews && python3 freenews.py`
 - Python 3.9+ standard library only. No API keys.
+
+## On your phone (auto-updating)
+GitHub Actions rebuilds the page every 30 min and hosts it on GitHub Pages:
+1. Merge this branch into `master` (GitHub only runs scheduled jobs from the default branch).
+2. Repo → Settings → Pages → Source: **GitHub Actions**.
+3. Actions tab → freenews → **Run workflow** to do the first build.
+4. Open https://bernaln2.github.io/hello-world/ on your phone → Share → **Add to Home Screen**.
