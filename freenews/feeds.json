@@ -1,0 +1,12 @@
+{
+  "region": {"hl": "en-US", "gl": "US", "ceid": "US:en"},
+  "sections": [
+    {"name": "Top Stories",          "type": "top"},
+    {"name": "Business",             "type": "topic", "topic": "BUSINESS"},
+    {"name": "Real Estate Market",   "type": "search", "q": "housing market OR home prices OR real estate market", "when": "1d"},
+    {"name": "Mortgage Rates",       "type": "search", "q": "mortgage rates", "when": "1d"},
+    {"name": "Flipping & Investing", "type": "search", "q": "house flipping OR real estate investor OR rental property", "when": "3d"},
+    {"name": "Fed & Economy",        "type": "search", "q": "Federal Reserve OR inflation OR jobs report", "when": "1d"}
+  ],
+  "max_per_section": 25
+}
