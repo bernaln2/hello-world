@@ -391,13 +391,14 @@ h1 span { color: var(--accent); }
   function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   // Returns { move, score } with score from side-to-move's view.
-  function search(s, depth, q, noise) {
+  function search(s, depth, q, noise, seeMate) {
     const moves = order(shuffle(legalMoves(s)));
     let best = null, bestScore = -Infinity, alpha = -Infinity;
     for (const m of moves) {
       const n = makeMove(s, m);
       let sc = noise ? -negamax(n, depth - 1, -Infinity, Infinity, 1, q) : -negamax(n, depth - 1, -Infinity, -alpha, 1, q);
       if (noise) sc += (Math.random() * 2 - 1) * noise;
+      if (seeMate && inCheck(n) && !legalMoves(n).length) sc = MATE;
       if (sc > bestScore) { bestScore = sc; best = m; }
       if (sc > alpha) alpha = sc;
     }
@@ -406,7 +407,7 @@ h1 span { color: var(--accent); }
 
   const LEVELS = {
     1: (s) => { const ms = legalMoves(s); if (Math.random() < 0.4) return ms[Math.floor(Math.random() * ms.length)]; return search(s, 1, false, 80).move; },
-    2: (s) => { const ms = legalMoves(s); if (Math.random() < 0.15) return ms[Math.floor(Math.random() * ms.length)]; return search(s, 1, true, 50).move; },
+    2: (s) => { const ms = legalMoves(s); if (Math.random() < 0.15) return ms[Math.floor(Math.random() * ms.length)]; return search(s, 1, true, 50, true).move; },
     3: (s) => search(s, 2, true, 25).move,
     4: (s) => search(s, 3, true, 0).move
   };
